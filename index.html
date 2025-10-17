@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Emisiones de CO₂</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://d3js.org/topojson.v3.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Dashboard Interactivo de Emisiones Globales de CO₂</h1>
+        <p>Explora las tendencias históricas y compara el impacto de diferentes países.</p>
+    </header>
+
+    <main class="dashboard-container">
+        <div id="controls" class="card">
+            <label for="year-slider">Selecciona un año: <span id="year-label">2020</span></label>
+            <input type="range" id="year-slider" name="year" min="1950" max="2020" value="2020">
+            <button id="reset-button">Limpiar Selección</button>
+        </div>
+
+        <div id="map-container" class="card">
+            <h2>Emisiones Totales por País (millones de toneladas)</h2>
+            <svg id="world-map"></svg>
+            <div id="tooltip"></div>
+        </div>
+
+        <div id="charts-container">
+            <div id="line-chart-container" class="card">
+                <h2>Evolución Histórica de Emisiones</h2>
+                <svg id="line-chart"></svg>
+            </div>
+            <div id="bar-chart-container" class="card">
+                <h2>Comparativa del Año Seleccionado</h2>
+                <svg id="bar-chart"></svg>
+            </div>
+        </div>
+
+        <div id="info-cards">
+            <div class="card info-card">
+                <h3>Emisiones Globales</h3>
+                <p id="global-emissions-value">--</p>
+                <span>en el año seleccionado</span>
+            </div>
+             <div class="card info-card">
+                <h3>País con más Emisiones</h3>
+                <p id="top-emitter-value">--</p>
+                <span>en el año seleccionado</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Proyecto de Visualización de Datos. Datos de Our World in Data.</p>
+    </footer>
+
+    <script src="js/charts.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+:root {
+    --bg-color: #f4f7f9;
+    --card-bg-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #0077b6;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+header, footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "controls info"
+        "map charts";
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+#controls { grid-area: controls; }
+#info-cards { grid-area: info; display: flex; gap: 20px; }
+#map-container { grid-area: map; }
+#charts-container { grid-area: charts; display: flex; flex-direction: column; gap: 20px;}
+
+.info-card {
+    flex-grow: 1;
+    text-align: center;
+}
+.info-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: #555;
+}
+.info-card p {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 10px;}
+
+#world-map, #line-chart, #bar-chart {
+    width: 100%;
+    height: auto;
+}
+
+#map-container {
+    position: relative;
+}
+
+#tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 0.9rem;
+}
+
+.country {
+    stroke: #ccc;
+    stroke-width: 0.5px;
+    transition: fill 0.3s ease;
+}
+
+.country:hover {
+    stroke: #333;
+    stroke-width: 1.5px;
+}
+
+.country.selected {
+    stroke: var(--primary-color);
+    stroke-width: 2px;
+}
+
+#year-slider {
+    width: 100%;
+    cursor: pointer;
+}
+
+#reset-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+#reset-button:hover {
+    background-color: #c82333;
+}
+
+/* Responsividad */
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "controls"
+            "info"
+            "map"
+            "charts";
+    }
+}
